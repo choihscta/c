@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>최형석세무회계사무소 전자계약</title>
+<script>
+// 알림톡 버튼용 짧은 주소. 받은 ?id=... 를 그대로 붙여 전자계약 웹 앱으로 넘긴다.
+// 웹 앱을 새로 배포해 주소가 바뀌면 아래 한 줄만 고친다.
+var WEBAPP = 'https://script.google.com/macros/s/AKfycbyag4TDq0u7vxqxZ7hFMNqEZu0cmnkjYkC88oCc9tAxPqED1S5-0ZzT8RlBO0xFJ_SWsw/exec';
+if (/^\?id=[A-Z0-9]{6,12}(&copy=1)?$/.test(location.search)) location.replace(WEBAPP + location.search);
+</script>
+</head>
+<body style="font-family:sans-serif;padding:24px;color:#273961">
+<p>전자계약 화면으로 이동하는 중입니다.</p>
+<p>이동하지 않으면 받으신 알림톡의 버튼을 다시 눌러 주세요.</p>
+</body>
+</html>
