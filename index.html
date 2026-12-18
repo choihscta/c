@@ -4,16 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>최형석세무회계사무소 전자계약</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;font-family:sans-serif;color:#111}
+#f{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#msg{padding:24px;line-height:1.6}
+#msg a{color:#111}
+</style>
+</head>
+<body>
+<div id="msg">
+<p>전자계약 화면을 여는 중입니다.</p>
+<p id="alt" hidden>화면이 나오지 않으면 <a id="direct" href="#">여기를 눌러 주세요</a>.</p>
+</div>
 <script>
-// 알림톡 버튼용 짧은 주소. 받은 ?id=... 를 그대로 붙여 전자계약 웹 앱으로 넘긴다.
+// 알림톡 버튼용 짧은 주소. 받은 ?id=... 를 그대로 붙여 전자계약 웹 앱을 이 페이지 안에 띄운다.
+// (구글 웹 앱으로 넘어가지 않으므로 "Google Apps Script 사용자가 만들었습니다" 안내줄이 뜨지 않는다.)
 // 웹 앱을 새로 배포해 주소가 바뀌면 아래 한 줄만 고친다.
 var WEBAPP = 'https://script.google.com/macros/s/AKfycbyag4TDq0u7vxqxZ7hFMNqEZu0cmnkjYkC88oCc9tAxPqED1S5-0ZzT8RlBO0xFJ_SWsw/exec';
-if (/^\?id=[A-Z0-9]{6,12}(&copy=1)?$/.test(location.search)) location.replace(WEBAPP + location.search);
+if (/^\?id=[A-Z0-9]{6,12}(&copy=1)?$/.test(location.search)) {
+  var url = WEBAPP + location.search;
+  document.getElementById('direct').href = url;
+  setTimeout(function () { document.getElementById('alt').hidden = false; }, 6000);
+  var f = document.createElement('iframe');
+  f.id = 'f'; f.title = '전자계약'; f.src = url;
+  f.allow = 'clipboard-write';
+  document.body.appendChild(f);
+} else {
+  document.getElementById('msg').innerHTML = '<p>받으신 알림톡의 버튼을 다시 눌러 주세요.</p>';
+}
 </script>
-</head>
-<body style="font-family:sans-serif;padding:24px;color:#273961">
-<p>전자계약 화면으로 이동하는 중입니다.</p>
-<p>이동하지 않으면 받으신 알림톡의 버튼을 다시 눌러 주세요.</p>
 </body>
 </html>
